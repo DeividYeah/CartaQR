@@ -36,13 +36,18 @@ export default function MenuSecciones({ slug, secciones }) {
   // Con muchas secciones el menú no cabe: lleva a la vista el botón de la sección activa
   useEffect(() => {
     if (!activa) return;
-    const boton = document.querySelector(`nav a[href$="#${activa}"]`);
-    boton?.scrollIntoView({ inline: "center", block: "nearest" });
+    // Se mueve solo la lista del menú (en horizontal). Con scrollIntoView también se movía
+    // la página entera y daba tirones al deslizar hacia abajo en el móvil
+    const lista = document.querySelector("nav ul");
+    const boton = lista?.querySelector(`a[href$="#${activa}"]`)?.parentElement;
+    if (lista && boton) {
+      lista.scrollTo({ left: boton.offsetLeft - (lista.clientWidth - boton.clientWidth) / 2, behavior: "smooth" });
+    }
   }, [activa]);
 
   return (
-    <nav className="sticky top-0 z-10 bg-crema/95 backdrop-blur border-b border-linea">
-      <ul className="w-fit max-w-full mx-auto flex gap-2 overflow-x-auto px-4 py-2">
+    <nav className="sticky top-0 z-10 bg-crema border-b border-linea">
+      <ul className="relative w-fit max-w-full mx-auto flex gap-2 overflow-x-auto px-4 py-2">
         {secciones.map((s) => (
           <li key={s.id} className="shrink-0">
             <a
