@@ -260,7 +260,7 @@
         "categoria": "Vinos",
         "precio": 4,
         "agotado": false,
-        "descripcion": "Verdejo, albariño o godello."
+        "descripcion": "Verdejo, albariño, godello o semidulce."
       },
       {
         "id": 33,
@@ -269,6 +269,14 @@
         "precio": 4,
         "agotado": false,
         "descripcion": "Rioja o Toro."
+      },
+      {
+        "id": 51,
+        "nombre": "Cava",
+        "categoria": "Vinos",
+        "precio": 4,
+        "agotado": false,
+        "descripcion": "Espumoso."
       },
       {
         "id": 34,
