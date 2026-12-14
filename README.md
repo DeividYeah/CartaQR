@@ -23,7 +23,8 @@ npm run build    # build de producción
 | `app/page.js` | Inicio con la lista de bares |
 | `app/bar/[slug]/layout.js` | Layout anidado con el logo y el menú del bar (Carta, QR, Panel) |
 | `app/bar/[slug]/page.js` | Ruta dinámica: la carta que ve el cliente |
-| `components/CalculadoraCroquetas.jsx` | Calcula el precio de las croquetas que quieres (cliente) |
+| `components/CalculadoraCroquetas.jsx` | Calcula el precio de otra cantidad de croquetas (cliente) |
+| `components/MenuSecciones.jsx` | Menú pegajoso que marca la sección en la que estás (cliente) |
 | `app/bar/[slug]/qr/page.js` | QR generado en el servidor con la librería `qrcode` |
 | `app/bar/[slug]/panel/page.js` | Panel del dueño (usa `components/PanelBar.jsx`, de cliente) |
 | `app/not-found.js` · `app/bar/[slug]/error.js` · `loading.js` | Bar que no existe, error y carga |
@@ -49,7 +50,8 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 ## Decisiones
 
 - **Servidor por defecto.** La carta, el layout del bar y el QR se generan en el servidor. Al móvil del cliente le llega HTML ya hecho, sin JavaScript para pintar la carta. Leen los datos llamando directamente a `lib/db.js`, no haciendo `fetch` a mi propia API.
-- **`'use client'` solo en dos componentes.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y − para calcular el precio. El resto de la carta llega al móvil ya hecha.
+- **`'use client'` solo en tres componentes pequeños.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y −. `MenuSecciones.jsx` necesita saber por dónde va el scroll, y eso solo se sabe en el navegador. El resto de la carta llega al móvil ya hecha.
+- **Pensada para el cliente sentado en la mesa.** La revisé haciéndome pasar por cliente en tres rondas (móvil, móvil pequeño y escritorio); las notas están en `revision-cliente.md`. Lo que cambió: la carta solo enseña el bar (lo del dueño está en el pie), avisa de que se pide en la barra, tiene un menú para saltar de sección, las croquetas salen en una tabla con la tapa, la media y la ración ya calculadas, y los agotados bajan al final de su sección.
 - **Croquetas por unidad.** Se pide como mínimo la tapa de 3 y, a partir de ahí, las que quieras (media ración 5, ración 8). El precio de cada croqueta es por unidad, y la cuenta la hace `precioCroquetas()` en `lib/carta.js`, que es una función pura con sus tests.
 - **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
 - **Validación con Zod en el servidor (lo de la M4).** La API no se fía de lo que manda el navegador: `esquemaPlato` y `esquemaCambios` comprueban nombre, categoría y precio (acepta "3,6" con coma) y solo dejan pasar esos campos, así que si alguien manda campos de más se ignoran. Zod está en un fichero que solo usan los Route Handlers, para que no lo descargue el móvil del cliente.
@@ -58,7 +60,7 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 
 ## Tests (puntos extra U7)
 
-`lib/carta.test.js` tiene 8 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) orden de la carta sin secciones vacías y un `PATCH` que cambia solo el precio o que llega vacío.
+`lib/carta.test.js` tiene 10 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) orden de la carta sin secciones vacías un `PATCH` que cambia solo el precio o que llega vacío, los precios de tapa, media y ración ya calculados, y que los agotados bajen al final sin desordenar el resto.
 
 ## Uso de IA
 
