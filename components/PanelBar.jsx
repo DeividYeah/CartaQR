@@ -79,9 +79,9 @@ export default function PanelBar({ slug, platosIniciales }) {
         <input
           value={nuevo.precio}
           onChange={(e) => setNuevo({ ...nuevo, precio: e.target.value })}
-          placeholder="Precio"
+          placeholder="Precio (croqueta: por ud.)"
           inputMode="decimal"
-          className="border rounded-lg px-3 py-2 sm:w-24"
+          className="border rounded-lg px-3 py-2 sm:w-48"
         />
         <button className="bg-tinta text-crema rounded-lg px-4 py-2">Añadir</button>
       </form>
@@ -90,7 +90,7 @@ export default function PanelBar({ slug, platosIniciales }) {
         {platos.map((plato) => (
           <li key={plato.id} className="flex items-center gap-3 p-3">
             <span className={`flex-1 ${plato.agotado ? "line-through text-gray-400" : ""}`}>
-              {plato.nombre} · {euros(plato.precio)}
+              {plato.categoria}: {plato.nombre} · {euros(plato.precio)}
             </span>
             <button onClick={() => cambiarAgotado(plato)} className="text-sm border rounded-lg px-3 py-1">
               {plato.agotado ? "Hay otra vez" : "Agotado"}
