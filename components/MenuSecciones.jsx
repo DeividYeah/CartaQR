@@ -33,6 +33,13 @@ export default function MenuSecciones({ slug, secciones }) {
     };
   }, [secciones]);
 
+  // Con muchas secciones el menú no cabe: lleva a la vista el botón de la sección activa
+  useEffect(() => {
+    if (!activa) return;
+    const boton = document.querySelector(`nav a[href$="#${activa}"]`);
+    boton?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [activa]);
+
   return (
     <nav className="sticky top-0 z-10 bg-crema/95 backdrop-blur border-b border-linea">
       <ul className="w-fit max-w-full mx-auto flex gap-2 overflow-x-auto px-4 py-2">
