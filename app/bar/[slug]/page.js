@@ -1,14 +1,5 @@
 import { getBar } from "@/lib/db";
-import {
-  agruparPorCategoria,
-  disponiblesPrimero,
-  esPorUnidad,
-  euros,
-  idSeccion,
-  preciosFormatos,
-  MINIMO_CROQUETAS,
-  FORMATOS_CROQUETAS,
-} from "@/lib/carta";
+import { agruparPorCategoria, disponiblesPrimero, esPorUnidad, euros, idSeccion } from "@/lib/carta";
 import CalculadoraCroquetas from "@/components/CalculadoraCroquetas";
 
 // La carta que ve el cliente al escanear el QR. Se genera en el servidor;
@@ -31,12 +22,12 @@ export default async function Carta({ params }) {
 
       {grupos.map((grupo) => (
         <section key={grupo.categoria} id={idSeccion(grupo.categoria)}>
-          <h2 className="font-titulo text-2xl uppercase tracking-wider text-center mb-1">{grupo.categoria}</h2>
+          <h2 className="font-titulo text-2xl uppercase tracking-wider text-center mb-3">{grupo.categoria}</h2>
 
-          {grupo.categoria === "Croquetas" ? (
-            <SeccionCroquetas croquetas={disponiblesPrimero(grupo.platos)} />
+          {grupo.categoria === "Croquetas" && bar.croquetas ? (
+            <SeccionCroquetas croquetas={disponiblesPrimero(grupo.platos)} formatos={bar.croquetas} />
           ) : (
-            <ul className="bg-tarjeta rounded-xl shadow-sm divide-y divide-linea mt-3">
+            <ul className="bg-tarjeta rounded-xl shadow-sm divide-y divide-linea">
               {disponiblesPrimero(grupo.platos).map((plato) => (
                 <Fila key={plato.id} plato={plato} />
               ))}
@@ -48,66 +39,61 @@ export default async function Carta({ params }) {
   );
 }
 
-// Una línea de la carta: nombre ...... precio
+// Una línea de la carta: nombre ...... precio, y debajo la descripción si la tiene
 function Fila({ plato }) {
   return (
-    <li className={`flex items-baseline gap-2 px-4 py-3 ${plato.agotado ? "text-apagado" : ""}`}>
-      <span className={plato.agotado ? "line-through" : ""}>{plato.nombre}</span>
-      <span className="flex-1 border-b border-dotted border-linea" />
-      {plato.agotado ? (
-        <span className="text-cereza text-sm">Agotado hoy</span>
-      ) : (
-        <span className="font-semibold whitespace-nowrap">
-          {euros(plato.precio)}
-          {esPorUnidad(plato) && " / ud."}
-        </span>
-      )}
+    <li className={`px-4 py-3 ${plato.agotado ? "text-apagado" : ""}`}>
+      <div className="flex items-baseline gap-2">
+        <span className={`font-medium ${plato.agotado ? "line-through" : ""}`}>{plato.nombre}</span>
+        <span className="flex-1 border-b border-dotted border-linea" />
+        {plato.agotado ? (
+          <span className="text-cereza text-sm">Agotado hoy</span>
+        ) : (
+          <span className="font-semibold whitespace-nowrap">
+            {euros(plato.precio)}
+            {esPorUnidad(plato) && " / ud."}
+          </span>
+        )}
+      </div>
+      {plato.descripcion && <p className="text-sm text-suave mt-1 pr-12">{plato.descripcion}</p>}
     </li>
   );
 }
 
-// Croquetas: una tabla con la tapa, la media y la ración de cada sabor ya calculadas
-function SeccionCroquetas({ croquetas }) {
+// Croquetas: todos los sabores cuestan lo mismo, así que primero los precios y luego los sabores
+function SeccionCroquetas({ croquetas, formatos }) {
   const disponibles = croquetas.filter((c) => !c.agotado);
+  const precioSuelta = disponibles[0]?.precio;
 
   return (
-    <>
-      <p className="text-center text-sm text-suave mb-3">
-        Mínimo {MINIMO_CROQUETAS}. Si quieres 4, 6 o 7, también se piden sueltas.
-      </p>
-      <div className="bg-tarjeta rounded-xl shadow-sm overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-tinta text-crema font-titulo dark:bg-black dark:text-tinta">
-            <tr>
-              <th className="text-left font-normal px-3 py-2">Sabor</th>
-              {FORMATOS_CROQUETAS.map((f) => (
-                <th key={f.nombre} className="font-normal px-1 py-2 leading-tight">
-                  {f.nombre}
-                  <span className="block text-xs opacity-70">{f.unidades} uds.</span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-linea">
-            {croquetas.map((c) => (
-              <tr key={c.id} className={c.agotado ? "text-apagado" : ""}>
-                <td className="px-3 py-3">
-                  <span className={`font-semibold ${c.agotado ? "line-through" : ""}`}>{c.nombre}</span>
-                  <span className="block text-xs text-suave">
-                    {c.agotado ? <span className="text-cereza">Agotada hoy</span> : `${euros(c.precio)} / ud.`}
-                  </span>
-                </td>
-                {preciosFormatos(c.precio).map((f) => (
-                  <td key={f.nombre} className="text-center font-semibold px-1 whitespace-nowrap">
-                    {c.agotado ? "–" : euros(f.precio)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="bg-tarjeta rounded-xl shadow-sm p-4">
+      <p className="text-center text-sm text-suave mb-3">Caseras. El mismo precio para todos los sabores.</p>
+
+      <div className="grid grid-cols-3 gap-2 text-center mb-4">
+        {formatos.map((f) => (
+          <div key={f.nombre} className="rounded-lg bg-crema py-3">
+            <div className="font-titulo leading-tight">{f.nombre}</div>
+            <div className="text-xs text-suave">{f.unidades} uds.</div>
+            <div className="font-semibold text-lg mt-1">{euros(f.precio)}</div>
+          </div>
+        ))}
       </div>
-      {disponibles.length > 0 && <CalculadoraCroquetas croquetas={disponibles} />}
-    </>
+
+      <ul className="flex flex-wrap justify-center gap-2 mb-1">
+        {croquetas.map((c) => (
+          <li
+            key={c.id}
+            className={`rounded-full border border-linea px-3 py-1 text-sm ${c.agotado ? "text-apagado line-through" : ""}`}
+          >
+            {c.nombre}
+            {c.agotado && <span className="no-underline text-cereza"> · agotada</span>}
+          </li>
+        ))}
+      </ul>
+
+      {disponibles.length > 0 && precioSuelta && (
+        <CalculadoraCroquetas croquetas={disponibles} formatos={formatos} precioSuelta={precioSuelta} />
+      )}
+    </div>
   );
 }
