@@ -1,6 +1,6 @@
 # Carta QR · La Bolita Negra
 
-Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra**, con una carta de ejemplo.
+Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra**: croquetas, gildas y platos. Los precios son provisionales hasta tener los reales.
 
 ## Cómo arrancarlo
 
@@ -23,8 +23,9 @@ npm run build    # build de producción
 | `app/page.js` | Inicio con la lista de bares |
 | `app/bar/[slug]/layout.js` | Layout anidado con el logo y el menú del bar (Carta, QR, Panel) |
 | `app/bar/[slug]/page.js` | Ruta dinámica: la carta que ve el cliente |
+| `components/CalculadoraCroquetas.jsx` | Calcula el precio de las croquetas que quieres (cliente) |
 | `app/bar/[slug]/qr/page.js` | QR generado en el servidor con la librería `qrcode` |
-| `app/bar/[slug]/panel/page.js` | Panel del dueño (el único componente de cliente) |
+| `app/bar/[slug]/panel/page.js` | Panel del dueño (usa `components/PanelBar.jsx`, de cliente) |
 | `app/not-found.js` · `app/bar/[slug]/error.js` · `loading.js` | Bar que no existe, error y carga |
 | `app/api/bares/...` | Mi API (Route Handlers) |
 | `lib/db.js` | Lee y guarda `data/bares.json` |
@@ -47,25 +48,26 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 ## Decisiones
 
 - **Servidor por defecto.** La carta, el layout del bar y el QR se generan en el servidor. Al móvil del cliente le llega HTML ya hecho, sin JavaScript para pintar la carta. Leen los datos llamando directamente a `lib/db.js`, no haciendo `fetch` a mi propia API.
-- **`'use client'` solo en `components/PanelBar.jsx`.** Es lo único con formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`.
+- **`'use client'` solo en dos componentes.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y − para calcular el precio. El resto de la carta llega al móvil ya hecha.
+- **Croquetas por unidad.** Se pide como mínimo la tapa de 3 y, a partir de ahí, las que quieras (media ración 5, ración 8). El precio de cada croqueta es por unidad, y la cuenta la hace `precioCroquetas()` en `lib/carta.js`, que es una función pura con sus tests.
 - **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
 - **La clave no sale nunca del servidor.** `getBares()` y `getBar()` la quitan antes de devolver nada, y la API solo la compara.
 - **El QR usa el dominio real** (cabecera `host`). Así sirve igual en localhost que publicado.
 
 ## Tests (puntos extra U7)
 
-`lib/carta.test.js` tiene 6 tests de casos límite: precio escrito con coma ("5,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, orden de la carta con platos desordenados y carta vacía.
+`lib/carta.test.js` tiene 7 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) y orden de la carta sin secciones vacías.
 
 ## Uso de IA
 
 Usé un agente de código (**Claude**). Generó la mayor parte del código y yo lo supervisé, lo probé y decidí el producto.
 
-- **Qué le pedí:** primero salió una versión de AforoYa y la descarté porque es un proyecto de grupo y esta entrega es individual. Luego le pedí *"quiero hacer una api que me vaya a ser útil"* y que se le pudiera sacar algún beneficio. Elegí la carta QR para bares, *"el bar se va a llamar La Bolita Negra"*, y le pasé el logo.
+- **Qué le pedí:** primero salió una versión de AforoYa y la descarté porque es un proyecto de grupo y esta entrega es individual. Luego le pedí *"quiero hacer una api que me vaya a ser útil"* y que se le pudiera sacar algún beneficio. Elegí la carta QR para bares, *"el bar se va a llamar La Bolita Negra"*, y le pasé el logo y la carta: croquetas (mínimo la tapa de 3, luego por unidad; media ración 5 y ración 8), gildas y platos.
 - **Dónde se equivocó y cómo lo vi:**
   1. Al probar el panel, poner el precio "2,5" daba error, porque `Number("2,5")` es `NaN`. Un camarero en España lo escribe con coma. Se añadió `aNumero()`, que acepta coma o punto, y un test para ese caso.
   2. En una primera versión simuló una base de datos lenta con `setTimeout`, y con Cache Components (activado por defecto en Next 16) `npm run build` falló con "uncached data during prerendering". Se quitó y se añadieron `loading.js` como Suspense para las páginas que leen el JSON.
   3. En `error.js` las versiones antiguas usan la prop `reset`. En Next 16 la documentación que viene en `node_modules/next/dist/docs` usa `retry`, así que se comprobó ahí.
-- **Cómo lo verifiqué:** `npm run build` sin errores, `npm test` en verde, probé cada código de la API (200, 201, 204, 400, 401, 404 y 405) y usé la web en móvil y en escritorio: añadir un plato, marcarlo agotado, verlo tachado en la carta, quitarlo y abrir un bar que no existe.
+- **Cómo lo verifiqué:** `npm run build` sin errores, `npm test` en verde, probé cada código de la API (200, 201, 204, 400, 401, 404 y 405) y usé la web en móvil y en escritorio: añadir un plato, marcarlo agotado, verlo tachado en la carta, quitarlo, calcular croquetas sin poder bajar de 3 y abrir un bar que no existe.
 - **Qué hice a mano:** elegir el producto y el bar, el logo, revisar el código y probarlo.
 
 ## Autopsia
