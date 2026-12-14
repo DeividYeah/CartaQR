@@ -6,6 +6,11 @@ export default async function Inicio() {
   const bares = await getBares();
 
   return (
+    <>
+      <header className="bg-tinta text-crema">
+        <div className="max-w-4xl mx-auto px-4 py-3 font-bold">▣ Carta QR</div>
+      </header>
+    <main className="max-w-4xl mx-auto px-4 py-8">
     <section>
       <h1 className="text-3xl font-bold mb-2">La carta de tu bar en un QR</h1>
       <p className="text-gray-600 mb-8 max-w-2xl">
@@ -31,5 +36,7 @@ export default async function Inicio() {
         ))}
       </ul>
     </section>
+    </main>
+    </>
   );
 }
