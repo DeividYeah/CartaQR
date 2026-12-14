@@ -268,14 +268,15 @@
         "categoria": "Vinos",
         "precio": 4,
         "agotado": false,
-        "descripcion": "Rioja o Toro."
+        "descripcion": "Rioja, Ribera o Toro."
       },
       {
         "id": 51,
-        "nombre": "Cava",
-        "categoria": "Espumosos",
+        "nombre": "Vino espumoso",
+        "categoria": "Vinos",
         "precio": 4,
-        "agotado": false
+        "agotado": false,
+        "descripcion": "Cava."
       },
       {
         "id": 34,
