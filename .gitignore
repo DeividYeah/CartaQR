@@ -1,0 +1,23 @@
+# dependencias
+/node_modules
+
+# Next.js
+/.next/
+/out/
+/build
+/dist
+
+# tests
+/coverage
+
+# varios
+.DS_Store
+*.pem
+npm-debug.log*
+
+# variables de entorno
+.env*
+
+# vercel
+.vercel
+next-env.d.ts

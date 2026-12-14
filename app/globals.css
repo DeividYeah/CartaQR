@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Colores sacados del logo de La Bolita Negra: negro sobre crema */
+@theme {
+  --color-tinta: #141414;
+  --color-crema: #f7f3ec;
+  --color-cereza: #8c1c22;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: system-ui, Arial, sans-serif;
+}
+
+/* Al imprimir el QR no queremos ni cabecera ni menús */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-imprimir {
+    display: none !important;
+  }
+}
