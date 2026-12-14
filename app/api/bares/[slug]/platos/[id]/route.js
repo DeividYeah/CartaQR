@@ -1,5 +1,5 @@
 import { getBar, claveCorrecta, editarPlato, borrarPlato } from "@/lib/db";
-import { aNumero } from "@/lib/carta";
+import { esquemaCambios, validar } from "@/lib/esquemas";
 
 // Comprobaciones comunes a PATCH y DELETE. Devuelve una respuesta de error o null
 async function comprobar(request, slug) {
@@ -25,18 +25,9 @@ export async function PATCH(request, { params }) {
     return Response.json({ error: "El cuerpo debe ser JSON" }, { status: 400 });
   }
 
-  const cambios = {};
-  if (typeof datos.agotado === "boolean") cambios.agotado = datos.agotado;
-  if (datos.precio !== undefined) {
-    const precio = aNumero(datos.precio);
-    if (!Number.isFinite(precio) || precio <= 0) {
-      return Response.json({ error: "El precio tiene que ser mayor que 0" }, { status: 400 });
-    }
-    cambios.precio = precio;
-  }
-  if (Object.keys(cambios).length === 0) {
-    return Response.json({ error: "No hay nada que cambiar" }, { status: 400 });
-  }
+  // Zod: agotado tiene que ser true/false, el precio mayor que 0, y algo tiene que cambiar
+  const { datos: cambios, error } = validar(esquemaCambios, datos);
+  if (error) return Response.json({ error }, { status: 400 });
 
   const plato = await editarPlato(slug, Number(id), cambios);
   if (!plato) return Response.json({ error: "Ese plato no existe" }, { status: 404 });

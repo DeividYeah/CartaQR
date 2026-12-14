@@ -1,5 +1,5 @@
 import { getBar, claveCorrecta, crearPlato } from "@/lib/db";
-import { validarPlato, aNumero } from "@/lib/carta";
+import { esquemaPlato, validar } from "@/lib/esquemas";
 
 // GET /api/bares/la-bolita-negra/platos → la carta del bar (pública)
 export async function GET(request, { params }) {
@@ -27,14 +27,10 @@ export async function POST(request, { params }) {
     return Response.json({ error: "El cuerpo debe ser JSON" }, { status: 400 });
   }
 
-  const error = validarPlato(datos);
+  // Zod comprueba los datos y devuelve solo los campos del esquema, ya limpios
+  const { datos: plato, error } = validar(esquemaPlato, datos);
   if (error) return Response.json({ error }, { status: 400 });
 
-  // Solo guardamos los campos que esperamos, no lo que nos manden
-  const plato = await crearPlato(slug, {
-    nombre: datos.nombre.trim(),
-    categoria: datos.categoria,
-    precio: aNumero(datos.precio),
-  });
-  return Response.json(plato, { status: 201 });
+  const creado = await crearPlato(slug, plato);
+  return Response.json(creado, { status: 201 });
 }
