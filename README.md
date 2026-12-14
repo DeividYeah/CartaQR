@@ -29,7 +29,8 @@ npm run build    # build de producción
 | `app/not-found.js` · `app/bar/[slug]/error.js` · `loading.js` | Bar que no existe, error y carga |
 | `app/api/bares/...` | Mi API (Route Handlers) |
 | `lib/db.js` | Lee y guarda `data/bares.json` |
-| `lib/carta.js` | Funciones puras (validar, agrupar, precios) que pruebo con Vitest |
+| `lib/carta.js` | Funciones puras (agrupar, precios, croquetas) que pruebo con Vitest |
+| `lib/esquemas.js` | Esquemas de **Zod** que validan lo que llega a la API |
 
 ### La API
 
@@ -51,12 +52,13 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 - **`'use client'` solo en dos componentes.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y − para calcular el precio. El resto de la carta llega al móvil ya hecha.
 - **Croquetas por unidad.** Se pide como mínimo la tapa de 3 y, a partir de ahí, las que quieras (media ración 5, ración 8). El precio de cada croqueta es por unidad, y la cuenta la hace `precioCroquetas()` en `lib/carta.js`, que es una función pura con sus tests.
 - **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
+- **Validación con Zod en el servidor (lo de la M4).** La API no se fía de lo que manda el navegador: `esquemaPlato` y `esquemaCambios` comprueban nombre, categoría y precio (acepta "3,6" con coma) y solo dejan pasar esos campos, así que si alguien manda campos de más se ignoran. Zod está en un fichero que solo usan los Route Handlers, para que no lo descargue el móvil del cliente.
 - **La clave no sale nunca del servidor.** `getBares()` y `getBar()` la quitan antes de devolver nada, y la API solo la compara.
 - **El QR usa el dominio real** (cabecera `host`). Así sirve igual en localhost que publicado.
 
 ## Tests (puntos extra U7)
 
-`lib/carta.test.js` tiene 7 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) y orden de la carta sin secciones vacías.
+`lib/carta.test.js` tiene 8 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) orden de la carta sin secciones vacías y un `PATCH` que cambia solo el precio o que llega vacío.
 
 ## Uso de IA
 
