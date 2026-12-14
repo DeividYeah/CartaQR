@@ -1,5 +1,7 @@
 # Carta QR · La Bolita Negra
 
+**Desplegado en Vercel:** https://carta-qr-bay.vercel.app — carta: https://carta-qr-bay.vercel.app/bar/la-bolita-negra · QR: https://carta-qr-bay.vercel.app/bar/la-bolita-negra/qr
+
 Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra** (vermutería en la Cava Baja), con su carta real: vermuts, croquetas, gildas, tapas, vinos, cócteles y bebidas.
 
 ## Cómo arrancarlo
