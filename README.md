@@ -62,7 +62,7 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 
 ## Tests (puntos extra U7)
 
-`lib/carta.test.js` tiene 9 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), que la tapa, la media y la ración cuesten lo que dice la carta y no unidades × precio, 4, 7 y 9 croquetas (formato + sueltas) orden de la carta sin secciones vacías un `PATCH` que cambia solo el precio o que llega vacío y que los agotados bajen al final sin desordenar el resto.
+`lib/carta.test.js` tiene 9 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), que la tapa, la media y la ración cuesten lo que dice la carta y no unidades × precio, 4, 7 y 9 croquetas (formato + sueltas), orden de la carta sin secciones vacías, un `PATCH` que cambia solo el precio o que llega vacío, y que los agotados bajen al final sin desordenar el resto.
 
 ## Uso de IA
 
