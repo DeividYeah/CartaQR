@@ -1,0 +1,74 @@
+# Carta QR · La Bolita Negra
+
+Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra**, con una carta de ejemplo.
+
+## Cómo arrancarlo
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # tests con Vitest
+npm run build    # build de producción
+```
+
+- Carta: `/bar/la-bolita-negra`
+- QR para imprimir: `/bar/la-bolita-negra/qr`
+- Panel del bar: `/bar/la-bolita-negra/panel`. La clave de prueba es `bolita2026` y está en `data/bares.json`.
+
+## Qué hay en cada sitio
+
+| Ruta | Qué es |
+| --- | --- |
+| `app/layout.js` | Layout raíz: cabecera y pie |
+| `app/page.js` | Inicio con la lista de bares |
+| `app/bar/[slug]/layout.js` | Layout anidado con el logo y el menú del bar (Carta, QR, Panel) |
+| `app/bar/[slug]/page.js` | Ruta dinámica: la carta que ve el cliente |
+| `app/bar/[slug]/qr/page.js` | QR generado en el servidor con la librería `qrcode` |
+| `app/bar/[slug]/panel/page.js` | Panel del dueño (el único componente de cliente) |
+| `app/not-found.js` · `app/bar/[slug]/error.js` · `loading.js` | Bar que no existe, error y carga |
+| `app/api/bares/...` | Mi API (Route Handlers) |
+| `lib/db.js` | Lee y guarda `data/bares.json` |
+| `lib/carta.js` | Funciones puras (validar, agrupar, precios) que pruebo con Vitest |
+
+### La API
+
+La carta se puede leer sin clave. Para cambiarla hace falta la clave del bar en la cabecera `x-clave`.
+
+| Método y ruta | Respuesta |
+| --- | --- |
+| `GET /api/bares` | 200 con los bares (nunca devuelve la clave) |
+| `GET /api/bares/[slug]/platos` | 200 con la carta · 404 si el bar no existe |
+| `POST /api/bares/[slug]/platos` | 201 con el plato creado · 400 datos mal o no es JSON · 401 clave mal · 404 |
+| `PATCH /api/bares/[slug]/platos/[id]` | 200 (agotado o precio) · 400 · 401 · 404 si el bar o el plato no existe |
+| `DELETE /api/bares/[slug]/platos/[id]` | 204 sin cuerpo · 401 · 404 |
+
+Cualquier otro método devuelve 405 (lo hace Next solo).
+
+## Decisiones
+
+- **Servidor por defecto.** La carta, el layout del bar y el QR se generan en el servidor. Al móvil del cliente le llega HTML ya hecho, sin JavaScript para pintar la carta. Leen los datos llamando directamente a `lib/db.js`, no haciendo `fetch` a mi propia API.
+- **`'use client'` solo en `components/PanelBar.jsx`.** Es lo único con formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`.
+- **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
+- **La clave no sale nunca del servidor.** `getBares()` y `getBar()` la quitan antes de devolver nada, y la API solo la compara.
+- **El QR usa el dominio real** (cabecera `host`). Así sirve igual en localhost que publicado.
+
+## Tests (puntos extra U7)
+
+`lib/carta.test.js` tiene 6 tests de casos límite: precio escrito con coma ("5,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, orden de la carta con platos desordenados y carta vacía.
+
+## Uso de IA
+
+Usé un agente de código (**Claude**). Generó la mayor parte del código y yo lo supervisé, lo probé y decidí el producto.
+
+- **Qué le pedí:** primero salió una versión de AforoYa y la descarté porque es un proyecto de grupo y esta entrega es individual. Luego le pedí *"quiero hacer una api que me vaya a ser útil"* y que se le pudiera sacar algún beneficio. Elegí la carta QR para bares, *"el bar se va a llamar La Bolita Negra"*, y le pasé el logo.
+- **Dónde se equivocó y cómo lo vi:**
+  1. Al probar el panel, poner el precio "2,5" daba error, porque `Number("2,5")` es `NaN`. Un camarero en España lo escribe con coma. Se añadió `aNumero()`, que acepta coma o punto, y un test para ese caso.
+  2. En una primera versión simuló una base de datos lenta con `setTimeout`, y con Cache Components (activado por defecto en Next 16) `npm run build` falló con "uncached data during prerendering". Se quitó y se añadieron `loading.js` como Suspense para las páginas que leen el JSON.
+  3. En `error.js` las versiones antiguas usan la prop `reset`. En Next 16 la documentación que viene en `node_modules/next/dist/docs` usa `retry`, así que se comprobó ahí.
+- **Cómo lo verifiqué:** `npm run build` sin errores, `npm test` en verde, probé cada código de la API (200, 201, 204, 400, 401, 404 y 405) y usé la web en móvil y en escritorio: añadir un plato, marcarlo agotado, verlo tachado en la carta, quitarlo y abrir un bar que no existe.
+- **Qué hice a mano:** elegir el producto y el bar, el logo, revisar el código y probarlo.
+
+## Autopsia
+
+1. **Guardar los datos en un fichero JSON y no en un array en memoria.** En memoria era más sencillo, pero los Route Handlers y las páginas se pueden ejecutar en módulos distintos y no ver los mismos datos, y además todo se perdía al reiniciar. La alternativa buena sería una base de datos (SQLite o Supabase). La descarté por ahora porque para un bar basta el JSON. El límite es que en Vercel el disco es de solo lectura, así que allí la carta se ve pero el panel no puede guardar.
+2. **Clave por bar en una cabecera y no un login con usuarios.** Un login de verdad (NextAuth, cookies) es lo correcto para venderlo, pero es mucho más código y no es lo que evalúa esta misión. Con la clave el panel ya no queda abierto a cualquiera, y la clave nunca llega al navegador del cliente.
