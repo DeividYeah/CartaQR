@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getBar } from "@/lib/db";
 import { agruparPorCategoria, idSeccion } from "@/lib/carta";
 import MenuSecciones from "@/components/MenuSecciones";
+import BotonTema from "@/components/BotonTema";
 
 // Layout anidado: logo, menú de secciones y pie del bar, iguales en carta, QR y panel
 export default async function BarLayout({ children, params }) {
@@ -16,15 +17,18 @@ export default async function BarLayout({ children, params }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="text-center pt-6 pb-3 px-4">
+      <header className="relative text-center pt-6 pb-3 px-4">
+        <div className="absolute top-3 right-3">
+          <BotonTema />
+        </div>
         <Link href={`/bar/${slug}`}>
           {bar.logo ? (
-            <img src={bar.logo} alt={bar.nombre} className="mx-auto h-20 sm:h-28 w-auto" />
+            <img src={bar.logo} alt={bar.nombre} className="mx-auto h-20 sm:h-28 w-auto dark:invert" />
           ) : (
             <h1 className="font-titulo text-4xl">{bar.nombre}</h1>
           )}
         </Link>
-        <p className="font-titulo text-base mt-1 text-gray-700">{bar.lema}</p>
+        <p className="font-titulo text-base mt-1 text-suave">{bar.lema}</p>
       </header>
 
       {/* Menú pegajoso: el cliente salta a la sección que quiere sin hacer scroll */}
@@ -33,7 +37,7 @@ export default async function BarLayout({ children, params }) {
       <main className="flex-1 w-full max-w-xl mx-auto px-4 py-6">{children}</main>
 
       {/* Lo del dueño va abajo y pequeño: al cliente no le hace falta */}
-      <footer className="text-center text-xs text-gray-500 py-6">
+      <footer className="text-center text-xs text-suave py-6">
         ¿Trabajas aquí? <Link href={`/bar/${slug}/panel`} className="underline">Panel del bar</Link> ·{" "}
         <Link href={`/bar/${slug}/qr`} className="underline">QR para las mesas</Link>
       </footer>
