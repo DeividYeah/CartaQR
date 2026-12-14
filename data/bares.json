@@ -45,42 +45,42 @@
         "id": 6,
         "nombre": "Anchoa",
         "categoria": "Gildas",
-        "precio": 2.5,
+        "precio": 3.5,
         "agotado": false
       },
       {
         "id": 7,
         "nombre": "Boquerón",
         "categoria": "Gildas",
-        "precio": 2.5,
+        "precio": 3.5,
         "agotado": false
       },
       {
         "id": 8,
         "nombre": "Arenque marinado",
         "categoria": "Gildas",
-        "precio": 2.8,
+        "precio": 3.6,
         "agotado": false
       },
       {
         "id": 9,
         "nombre": "Huevo de codorniz",
         "categoria": "Gildas",
-        "precio": 2.5,
+        "precio": 3.6,
         "agotado": false
       },
       {
         "id": 10,
         "nombre": "Atún rojo",
         "categoria": "Gildas",
-        "precio": 3.5,
+        "precio": 3.6,
         "agotado": false
       },
       {
         "id": 11,
         "nombre": "Pulpo",
         "categoria": "Gildas",
-        "precio": 3.5,
+        "precio": 3.6,
         "agotado": false
       },
       {
