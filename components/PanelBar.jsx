@@ -47,7 +47,7 @@ export default function PanelBar({ slug, platosIniciales }) {
 
   return (
     <div className="max-w-2xl mx-auto flex flex-col gap-6">
-      <label className="bg-white rounded-xl shadow-sm p-4 flex flex-col gap-2">
+      <label className="bg-tarjeta rounded-xl shadow-sm p-4 flex flex-col gap-2">
         <span className="font-semibold">Clave del bar</span>
         <input
           type="password"
@@ -58,9 +58,9 @@ export default function PanelBar({ slug, platosIniciales }) {
         />
       </label>
 
-      {mensaje && <p className="bg-white rounded-lg px-4 py-2 shadow-sm">{mensaje}</p>}
+      {mensaje && <p className="bg-tarjeta rounded-lg px-4 py-2 shadow-sm">{mensaje}</p>}
 
-      <form onSubmit={anadir} className="bg-white rounded-xl shadow-sm p-4 flex flex-col sm:flex-row gap-2">
+      <form onSubmit={anadir} className="bg-tarjeta rounded-xl shadow-sm p-4 flex flex-col sm:flex-row gap-2">
         <input
           value={nuevo.nombre}
           onChange={(e) => setNuevo({ ...nuevo, nombre: e.target.value })}
@@ -86,10 +86,10 @@ export default function PanelBar({ slug, platosIniciales }) {
         <button className="bg-tinta text-crema rounded-lg px-4 py-2">Añadir</button>
       </form>
 
-      <ul className="bg-white rounded-xl shadow-sm divide-y divide-gray-200">
+      <ul className="bg-tarjeta rounded-xl shadow-sm divide-y divide-linea">
         {platos.map((plato) => (
           <li key={plato.id} className="flex items-center gap-3 p-3">
-            <span className={`flex-1 ${plato.agotado ? "line-through text-gray-400" : ""}`}>
+            <span className={`flex-1 ${plato.agotado ? "line-through text-apagado" : ""}`}>
               {plato.categoria}: {plato.nombre} · {euros(plato.precio)}
             </span>
             <button onClick={() => cambiarAgotado(plato)} className="text-sm border rounded-lg px-3 py-1">

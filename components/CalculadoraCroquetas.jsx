@@ -14,13 +14,13 @@ export default function CalculadoraCroquetas({ croquetas }) {
   const total = precioCroquetas(croqueta.precio, unidades);
 
   return (
-    <div className="mt-3 rounded-xl border-2 border-dashed border-black/15 p-4 text-sm">
+    <div className="mt-3 rounded-xl border-2 border-dashed border-linea p-4 text-sm">
       <p className="font-semibold mb-2">¿Otra cantidad? Calcúlala aquí</p>
       <div className="flex gap-2 mb-2">
         <select
           value={id}
           onChange={(e) => setId(Number(e.target.value))}
-          className="flex-1 border rounded-lg px-3 h-11 bg-white"
+          className="flex-1 border rounded-lg px-3 h-11 bg-tarjeta"
         >
           {croquetas.map((c) => (
             <option key={c.id} value={c.id}>
@@ -30,13 +30,13 @@ export default function CalculadoraCroquetas({ croquetas }) {
         </select>
         <button
           onClick={() => setUnidades(Math.max(MINIMO_CROQUETAS, unidades - 1))}
-          className="border rounded-lg w-11 h-11 bg-white text-lg"
+          className="border rounded-lg w-11 h-11 bg-tarjeta text-lg"
           aria-label="Una menos"
         >
           −
         </button>
         <span className="w-8 text-center self-center font-semibold">{unidades}</span>
-        <button onClick={() => setUnidades(unidades + 1)} className="border rounded-lg w-11 h-11 bg-white text-lg" aria-label="Una más">
+        <button onClick={() => setUnidades(unidades + 1)} className="border rounded-lg w-11 h-11 bg-tarjeta text-lg" aria-label="Una más">
           +
         </button>
       </div>
@@ -45,7 +45,7 @@ export default function CalculadoraCroquetas({ croquetas }) {
           <button
             key={f.nombre}
             onClick={() => setUnidades(f.unidades)}
-            className={`border rounded-lg h-11 ${unidades === f.unidades ? "bg-tinta text-crema" : "bg-white"}`}
+            className={`border rounded-lg h-11 ${unidades === f.unidades ? "bg-tinta text-crema" : "bg-tarjeta"}`}
           >
             {f.nombre}
           </button>

@@ -20,12 +20,12 @@ export default async function Carta({ params }) {
   const grupos = agruparPorCategoria(bar.platos);
 
   if (grupos.length === 0) {
-    return <p className="text-center text-gray-500">La carta está vacía de momento.</p>;
+    return <p className="text-center text-suave">La carta está vacía de momento.</p>;
   }
 
   return (
     <div className="flex flex-col gap-8">
-      <p className="text-center text-sm bg-tinta text-crema rounded-lg py-2 px-4">
+      <p className="text-center text-sm bg-tinta text-crema rounded-lg py-2 px-4 dark:bg-tarjeta dark:text-tinta dark:border dark:border-linea">
         Para pedir, acércate a la barra
       </p>
 
@@ -36,7 +36,7 @@ export default async function Carta({ params }) {
           {grupo.categoria === "Croquetas" ? (
             <SeccionCroquetas croquetas={disponiblesPrimero(grupo.platos)} />
           ) : (
-            <ul className="bg-white rounded-xl shadow-sm divide-y divide-black/5 mt-3">
+            <ul className="bg-tarjeta rounded-xl shadow-sm divide-y divide-linea mt-3">
               {disponiblesPrimero(grupo.platos).map((plato) => (
                 <Fila key={plato.id} plato={plato} />
               ))}
@@ -51,9 +51,9 @@ export default async function Carta({ params }) {
 // Una línea de la carta: nombre ...... precio
 function Fila({ plato }) {
   return (
-    <li className={`flex items-baseline gap-2 px-4 py-3 ${plato.agotado ? "text-gray-400" : ""}`}>
+    <li className={`flex items-baseline gap-2 px-4 py-3 ${plato.agotado ? "text-apagado" : ""}`}>
       <span className={plato.agotado ? "line-through" : ""}>{plato.nombre}</span>
-      <span className="flex-1 border-b border-dotted border-black/20" />
+      <span className="flex-1 border-b border-dotted border-linea" />
       {plato.agotado ? (
         <span className="text-cereza text-sm">Agotado hoy</span>
       ) : (
@@ -72,12 +72,12 @@ function SeccionCroquetas({ croquetas }) {
 
   return (
     <>
-      <p className="text-center text-sm text-gray-600 mb-3">
+      <p className="text-center text-sm text-suave mb-3">
         Mínimo {MINIMO_CROQUETAS}. Si quieres 4, 6 o 7, también se piden sueltas.
       </p>
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-tarjeta rounded-xl shadow-sm overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-tinta text-crema font-titulo">
+          <thead className="bg-tinta text-crema font-titulo dark:bg-black dark:text-tinta">
             <tr>
               <th className="text-left font-normal px-3 py-2">Sabor</th>
               {FORMATOS_CROQUETAS.map((f) => (
@@ -88,12 +88,12 @@ function SeccionCroquetas({ croquetas }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-black/5">
+          <tbody className="divide-y divide-linea">
             {croquetas.map((c) => (
-              <tr key={c.id} className={c.agotado ? "text-gray-400" : ""}>
+              <tr key={c.id} className={c.agotado ? "text-apagado" : ""}>
                 <td className="px-3 py-3">
                   <span className={`font-semibold ${c.agotado ? "line-through" : ""}`}>{c.nombre}</span>
-                  <span className="block text-xs text-gray-500">
+                  <span className="block text-xs text-suave">
                     {c.agotado ? <span className="text-cereza">Agotada hoy</span> : `${euros(c.precio)} / ud.`}
                   </span>
                 </td>

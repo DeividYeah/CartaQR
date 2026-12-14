@@ -34,14 +34,14 @@ export default function MenuSecciones({ slug, secciones }) {
   }, [secciones]);
 
   return (
-    <nav className="sticky top-0 z-10 bg-crema/95 backdrop-blur border-b border-black/10">
+    <nav className="sticky top-0 z-10 bg-crema/95 backdrop-blur border-b border-linea">
       <ul className="w-fit max-w-full mx-auto flex gap-2 overflow-x-auto px-4 py-2">
         {secciones.map((s) => (
           <li key={s.id} className="shrink-0">
             <a
               href={`/bar/${slug}#${s.id}`}
               className={`block font-titulo text-base px-4 py-2 rounded-full shadow-sm ${
-                activa === s.id ? "bg-tinta text-crema" : "bg-white"
+                activa === s.id ? "bg-tinta text-crema" : "bg-tarjeta"
               }`}
             >
               {s.nombre}
