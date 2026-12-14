@@ -8,58 +8,114 @@
     "platos": [
       {
         "id": 1,
-        "nombre": "Patatas bravas",
-        "categoria": "Tapas",
-        "precio": 5.5,
+        "nombre": "Jamón",
+        "categoria": "Croquetas",
+        "precio": 1.8,
         "agotado": false
       },
       {
         "id": 2,
-        "nombre": "Croquetas caseras (6 uds.)",
-        "categoria": "Tapas",
-        "precio": 7,
-        "agotado": false
-      },
-      {
-        "id": 3,
-        "nombre": "Pincho de tortilla",
-        "categoria": "Tapas",
-        "precio": 3.5,
-        "agotado": false
-      },
-      {
-        "id": 4,
-        "nombre": "Ración de calamares",
-        "categoria": "Raciones",
-        "precio": 12,
-        "agotado": false
-      },
-      {
-        "id": 5,
-        "nombre": "Huevos rotos con jamón",
-        "categoria": "Raciones",
-        "precio": 11,
-        "agotado": true
-      },
-      {
-        "id": 6,
-        "nombre": "Tarta de queso",
-        "categoria": "Postres",
-        "precio": 5,
-        "agotado": false
-      },
-      {
-        "id": 7,
-        "nombre": "Caña",
-        "categoria": "Bebidas",
+        "nombre": "Chuletón",
+        "categoria": "Croquetas",
         "precio": 2.2,
         "agotado": false
       },
       {
+        "id": 3,
+        "nombre": "Boletus",
+        "categoria": "Croquetas",
+        "precio": 2,
+        "agotado": false
+      },
+      {
+        "id": 4,
+        "nombre": "Chipirón",
+        "categoria": "Croquetas",
+        "precio": 2,
+        "agotado": false
+      },
+      {
+        "id": 5,
+        "nombre": "Queso Oyarzabal",
+        "categoria": "Croquetas",
+        "precio": 2,
+        "agotado": false
+      },
+      {
+        "id": 6,
+        "nombre": "Anchoa",
+        "categoria": "Gildas",
+        "precio": 2.5,
+        "agotado": false
+      },
+      {
+        "id": 7,
+        "nombre": "Boquerón",
+        "categoria": "Gildas",
+        "precio": 2.5,
+        "agotado": false
+      },
+      {
         "id": 8,
-        "nombre": "Vermut de grifo",
-        "categoria": "Bebidas",
-        "precio": 3,
+        "nombre": "Arenque marinado",
+        "categoria": "Gildas",
+        "precio": 2.8,
+        "agotado": false
+      },
+      {
+        "id": 9,
+        "nombre": "Huevo de codorniz",
+        "categoria": "Gildas",
+        "precio": 2.5,
+        "agotado": false
+      },
+      {
+        "id": 10,
+        "nombre": "Atún rojo",
+        "categoria": "Gildas",
+        "precio": 3.5,
+        "agotado": false
+      },
+      {
+        "id": 11,
+        "nombre": "Pulpo",
+        "categoria": "Gildas",
+        "precio": 3.5,
+        "agotado": false
+      },
+      {
+        "id": 12,
+        "nombre": "Tomate con ventresca",
+        "categoria": "Platos",
+        "precio": 12,
+        "agotado": false
+      },
+      {
+        "id": 13,
+        "nombre": "Ración de boquerones",
+        "categoria": "Platos",
+        "precio": 10,
+        "agotado": false
+      },
+      {
+        "id": 14,
+        "nombre": "Tabla de quesos",
+        "categoria": "Platos",
+        "precio": 16,
+        "agotado": false
+      },
+      {
+        "id": 15,
+        "nombre": "Tabla de embutidos",
+        "categoria": "Platos",
+        "precio": 15,
+        "agotado": false
+      },
+      {
+        "id": 16,
+        "nombre": "Paleta de jamón",
+        "categoria": "Platos",
+        "precio": 20,
         "agotado": false
       }
     ]
