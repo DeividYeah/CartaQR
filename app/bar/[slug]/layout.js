@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBar } from "@/lib/db";
+import { agruparPorCategoria, idSeccion } from "@/lib/carta";
+import MenuSecciones from "@/components/MenuSecciones";
 
-// Layout anidado: el logo y el menú del bar se quedan fijos en carta, QR y panel
+// Layout anidado: logo, menú de secciones y pie del bar, iguales en carta, QR y panel
 export default async function BarLayout({ children, params }) {
   const { slug } = await params;
   const bar = await getBar(slug);
@@ -10,30 +12,31 @@ export default async function BarLayout({ children, params }) {
   // Si el bar no existe, se ve app/not-found.js
   if (!bar) notFound();
 
+  const secciones = agruparPorCategoria(bar.platos).map((g) => ({ id: idSeccion(g.categoria), nombre: g.categoria }));
+
   return (
-    <div>
-      <div className="text-center mb-6">
-        {bar.logo ? (
-          <img src={bar.logo} alt={`Logo de ${bar.nombre}`} className="mx-auto h-28 w-auto" />
-        ) : (
-          <h1 className="text-3xl font-bold">{bar.nombre}</h1>
-        )}
-        <p className="text-gray-600 mt-2">{bar.lema}</p>
-      </div>
+    <div className="min-h-screen flex flex-col">
+      <header className="text-center pt-6 pb-3 px-4">
+        <Link href={`/bar/${slug}`}>
+          {bar.logo ? (
+            <img src={bar.logo} alt={bar.nombre} className="mx-auto h-20 sm:h-28 w-auto" />
+          ) : (
+            <h1 className="font-titulo text-4xl">{bar.nombre}</h1>
+          )}
+        </Link>
+        <p className="font-titulo text-base mt-1 text-gray-700">{bar.lema}</p>
+      </header>
 
-      <nav className="flex justify-center gap-2 mb-8 text-sm">
-        <Link href={`/bar/${slug}`} className="px-4 py-2 rounded-full bg-white shadow-sm hover:bg-tinta hover:text-crema">
-          Carta
-        </Link>
-        <Link href={`/bar/${slug}/qr`} className="px-4 py-2 rounded-full bg-white shadow-sm hover:bg-tinta hover:text-crema">
-          QR
-        </Link>
-        <Link href={`/bar/${slug}/panel`} className="px-4 py-2 rounded-full bg-white shadow-sm hover:bg-tinta hover:text-crema">
-          Panel del bar
-        </Link>
-      </nav>
+      {/* Menú pegajoso: el cliente salta a la sección que quiere sin hacer scroll */}
+      <MenuSecciones slug={slug} secciones={secciones} />
 
-      {children}
+      <main className="flex-1 w-full max-w-xl mx-auto px-4 py-6">{children}</main>
+
+      {/* Lo del dueño va abajo y pequeño: al cliente no le hace falta */}
+      <footer className="text-center text-xs text-gray-500 py-6">
+        ¿Trabajas aquí? <Link href={`/bar/${slug}/panel`} className="underline">Panel del bar</Link> ·{" "}
+        <Link href={`/bar/${slug}/qr`} className="underline">QR para las mesas</Link>
+      </footer>
     </div>
   );
 }
