@@ -368,9 +368,23 @@
       },
       {
         "id": 45,
-        "nombre": "Cerveza",
+        "nombre": "Cerveza mediana",
         "categoria": "Bebidas",
         "precio": 3.1,
+        "agotado": false
+      },
+      {
+        "id": 52,
+        "nombre": "Tercio",
+        "categoria": "Bebidas",
+        "precio": 3.6,
+        "agotado": false
+      },
+      {
+        "id": 53,
+        "nombre": "Tercio sin alcohol / sin gluten",
+        "categoria": "Bebidas",
+        "precio": 3.5,
         "agotado": false
       },
       {
