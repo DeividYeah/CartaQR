@@ -273,10 +273,9 @@
       {
         "id": 51,
         "nombre": "Cava",
-        "categoria": "Vinos",
+        "categoria": "Espumosos",
         "precio": 4,
-        "agotado": false,
-        "descripcion": "Espumoso."
+        "agotado": false
       },
       {
         "id": 34,
