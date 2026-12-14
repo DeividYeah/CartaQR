@@ -1,16 +1,45 @@
 @import "tailwindcss";
 
-/* Colores sacados del logo de La Bolita Negra: negro sobre crema, con la cereza de acento */
-@theme {
-  --color-tinta: #141414;
-  --color-crema: #f7f3ec;
-  --color-cereza: #8c1c22;
+/* Modo oscuro con una clase .dark en <html> (la pone el botón), no solo con la preferencia del sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colores del bar en variables: en modo oscuro cambian solos y las clases son las mismas */
+:root {
+  --crema: #f7f3ec; /* fondo */
+  --tinta: #141414; /* texto */
+  --tarjeta: #ffffff;
+  --suave: #57534e;
+  --apagado: #a8a29e;
+  --linea: rgb(0 0 0 / 0.1);
+  --cereza: #8c1c22;
+}
+
+/* Modo oscuro: el bar está decorado de negro */
+.dark {
+  color-scheme: dark;
+  --crema: #0d0d0d;
+  --tinta: #f3ede2;
+  --tarjeta: #1b1b1b;
+  --suave: #b9b1a5;
+  --apagado: #6b665f;
+  --linea: rgb(255 255 255 / 0.12);
+  --cereza: #e5737a;
+}
+
+@theme inline {
+  --color-crema: var(--crema);
+  --color-tinta: var(--tinta);
+  --color-tarjeta: var(--tarjeta);
+  --color-suave: var(--suave);
+  --color-apagado: var(--apagado);
+  --color-linea: var(--linea);
+  --color-cereza: var(--cereza);
   --font-titulo: var(--font-josefin), system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-crema);
-  color: var(--color-tinta);
+  background: var(--crema);
+  color: var(--tinta);
   font-family: system-ui, Arial, sans-serif;
 }
 
