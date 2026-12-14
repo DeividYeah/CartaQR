@@ -25,6 +25,7 @@ npm run build    # build de producción
 | `app/bar/[slug]/page.js` | Ruta dinámica: la carta que ve el cliente |
 | `components/CalculadoraCroquetas.jsx` | Calcula el precio de otra cantidad de croquetas (cliente) |
 | `components/MenuSecciones.jsx` | Menú pegajoso que marca la sección en la que estás (cliente) |
+| `components/BotonTema.jsx` | Botón de modo claro / oscuro (cliente) |
 | `app/bar/[slug]/qr/page.js` | QR generado en el servidor con la librería `qrcode` |
 | `app/bar/[slug]/panel/page.js` | Panel del dueño (usa `components/PanelBar.jsx`, de cliente) |
 | `app/not-found.js` · `app/bar/[slug]/error.js` · `loading.js` | Bar que no existe, error y carga |
@@ -50,7 +51,8 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 ## Decisiones
 
 - **Servidor por defecto.** La carta, el layout del bar y el QR se generan en el servidor. Al móvil del cliente le llega HTML ya hecho, sin JavaScript para pintar la carta. Leen los datos llamando directamente a `lib/db.js`, no haciendo `fetch` a mi propia API.
-- **`'use client'` solo en tres componentes pequeños.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y −. `MenuSecciones.jsx` necesita saber por dónde va el scroll, y eso solo se sabe en el navegador. El resto de la carta llega al móvil ya hecha.
+- **`'use client'` solo en cuatro componentes pequeños.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y −. `MenuSecciones.jsx` necesita saber por dónde va el scroll y `BotonTema.jsx` cambia una clase en `<html>`, y las dos cosas solo se pueden hacer en el navegador. El resto de la carta llega al móvil ya hecha.
+- **Modo oscuro, porque el bar está decorado de negro.** Hay un botón arriba a la derecha. Los colores están en variables CSS (`--crema`, `--tinta`, `--tarjeta`...) que cambian cuando `<html>` tiene la clase `dark`, así que las clases de Tailwind son las mismas en los dos modos. La elección se guarda en `localStorage`. Si el cliente nunca ha elegido, se usa lo que tenga puesto su móvil. Un script pequeño en el layout raíz pone la clase antes de pintar, para que no haya un destello blanco. El QR se queda siempre negro sobre blanco, para que se pueda escanear.
 - **Pensada para el cliente sentado en la mesa.** La revisé haciéndome pasar por cliente en tres rondas (móvil, móvil pequeño y escritorio); las notas están en `revision-cliente.md`. Lo que cambió: la carta solo enseña el bar (lo del dueño está en el pie), avisa de que se pide en la barra, tiene un menú para saltar de sección, las croquetas salen en una tabla con la tapa, la media y la ración ya calculadas, y los agotados bajan al final de su sección.
 - **Croquetas por unidad.** Se pide como mínimo la tapa de 3 y, a partir de ahí, las que quieras (media ración 5, ración 8). El precio de cada croqueta es por unidad, y la cuenta la hace `precioCroquetas()` en `lib/carta.js`, que es una función pura con sus tests.
 - **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
