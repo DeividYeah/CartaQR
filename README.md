@@ -1,6 +1,6 @@
 # Carta QR · La Bolita Negra
 
-Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra**: croquetas, gildas y platos. Los precios son provisionales hasta tener los reales.
+Carta digital para bares hecha con **Next.js 16 y App Router**. El cliente escanea el QR de la mesa y ve la carta en el móvil. Cuando se acaba un plato o cambia un precio, el bar lo cambia desde su panel y la carta se actualiza al momento, sin volver a imprimir nada. Es la Misión 6 (Boss Final) de Programación Web I. El primer bar es **La Bolita Negra** (vermutería en la Cava Baja), con su carta real: vermuts, croquetas, gildas, tapas, vinos, cócteles y bebidas.
 
 ## Cómo arrancarlo
 
@@ -54,7 +54,7 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 - **`'use client'` solo en cuatro componentes pequeños.** `PanelBar.jsx` tiene formulario, botones y estado, y es lo que consume la API con `POST`, `PATCH` y `DELETE`. `CalculadoraCroquetas.jsx` tiene botones de + y −. `MenuSecciones.jsx` necesita saber por dónde va el scroll y `BotonTema.jsx` cambia una clase en `<html>`, y las dos cosas solo se pueden hacer en el navegador. El resto de la carta llega al móvil ya hecha.
 - **Modo oscuro, porque el bar está decorado de negro.** Hay un botón arriba a la derecha. Los colores están en variables CSS (`--crema`, `--tinta`, `--tarjeta`...) que cambian cuando `<html>` tiene la clase `dark`, así que las clases de Tailwind son las mismas en los dos modos. La elección se guarda en `localStorage`. Si el cliente nunca ha elegido, se usa lo que tenga puesto su móvil. Un script pequeño en el layout raíz pone la clase antes de pintar, para que no haya un destello blanco. El QR se queda siempre negro sobre blanco, para que se pueda escanear.
 - **Pensada para el cliente sentado en la mesa.** La revisé haciéndome pasar por cliente en tres rondas (móvil, móvil pequeño y escritorio); las notas están en `revision-cliente.md`. Lo que cambió: la carta solo enseña el bar (lo del dueño está en el pie), avisa de que se pide en la barra, tiene un menú para saltar de sección, las croquetas salen en una tabla con la tapa, la media y la ración ya calculadas, y los agotados bajan al final de su sección.
-- **Croquetas por unidad.** Se pide como mínimo la tapa de 3 y, a partir de ahí, las que quieras (media ración 5, ración 8). El precio de cada croqueta es por unidad, y la cuenta la hace `precioCroquetas()` en `lib/carta.js`, que es una función pura con sus tests.
+- **Croquetas: formatos con precio propio y sueltas.** La tapa (3), la media ración (5) y la ración (8) tienen su precio en la carta, guardado en el bar (`croquetas` en `data/bares.json`). A partir de la tapa también se piden sueltas; el precio de la suelta es el `precio` de cada sabor. `precioCroquetas()` coge el formato más grande que quepa y suma las sueltas (4 = tapa + 1, 7 = media + 2). Es una función pura con sus tests.
 - **`notFound()` en el layout del bar.** Si el slug no existe, ni siquiera se pinta el logo ni el menú: se ve directamente `app/not-found.js`.
 - **Validación con Zod en el servidor (lo de la M4).** La API no se fía de lo que manda el navegador: `esquemaPlato` y `esquemaCambios` comprueban nombre, categoría y precio (acepta "3,6" con coma) y solo dejan pasar esos campos, así que si alguien manda campos de más se ignoran. Zod está en un fichero que solo usan los Route Handlers, para que no lo descargue el móvil del cliente.
 - **La clave no sale nunca del servidor.** `getBares()` y `getBar()` la quitan antes de devolver nada, y la API solo la compara.
@@ -62,7 +62,7 @@ Cualquier otro método devuelve 405 (lo hace Next solo).
 
 ## Tests (puntos extra U7)
 
-`lib/carta.test.js` tiene 10 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), 4 croquetas sueltas, que 5 y 8 sean media ración y ración, redondeo de céntimos (2,2 × 3 da 6,6000000000000005 en JS) orden de la carta sin secciones vacías un `PATCH` que cambia solo el precio o que llega vacío, los precios de tapa, media y ración ya calculados, y que los agotados bajen al final sin desordenar el resto.
+`lib/carta.test.js` tiene 9 tests de casos límite: precio escrito con coma ("2,5", como se escribe en España), precio 0, negativo, vacío o texto, nombre hecho solo de espacios, categoría en minúsculas, menos de 3 croquetas (no se puede), que la tapa, la media y la ración cuesten lo que dice la carta y no unidades × precio, 4, 7 y 9 croquetas (formato + sueltas) orden de la carta sin secciones vacías un `PATCH` que cambia solo el precio o que llega vacío y que los agotados bajen al final sin desordenar el resto.
 
 ## Uso de IA
 
