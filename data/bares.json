@@ -2,120 +2,402 @@
   {
     "slug": "la-bolita-negra",
     "nombre": "La Bolita Negra",
-    "lema": "Croquetas, gildas y raciones",
+    "lema": "Vermutería",
+    "direccion": "Calle Cava Baja, 34 · Madrid",
+    "instagram": "LaBolitaNegra",
     "logo": "/logo.png",
     "clave": "bolita2026",
+    "croquetas": [
+      {
+        "nombre": "Tapa",
+        "unidades": 3,
+        "precio": 3.3
+      },
+      {
+        "nombre": "Media ración",
+        "unidades": 5,
+        "precio": 5.4
+      },
+      {
+        "nombre": "Ración",
+        "unidades": 8,
+        "precio": 8.5
+      }
+    ],
     "platos": [
       {
         "id": 1,
-        "nombre": "Jamón",
-        "categoria": "Croquetas",
-        "precio": 1.8,
-        "agotado": false
+        "nombre": "Zecchini de grifo · Madrid",
+        "categoria": "Vermuts",
+        "precio": 3.1,
+        "agotado": false,
+        "descripcion": "Aromático con elegantes toques especiados (canela y balsámico)."
       },
       {
         "id": 2,
-        "nombre": "Chuletón",
-        "categoria": "Croquetas",
-        "precio": 2.2,
-        "agotado": false
+        "nombre": "Artesanal · Mezcla de la casa",
+        "categoria": "Vermuts",
+        "precio": 3.3,
+        "agotado": false,
+        "descripcion": "Base de vermut blanco, bitter Fusetti, angostura y un toque de gin. Macerado en barrica."
       },
       {
         "id": 3,
-        "nombre": "Boletus",
-        "categoria": "Croquetas",
-        "precio": 2,
-        "agotado": false
+        "nombre": "Martini Riserva Speciale Rubino",
+        "categoria": "Vermuts",
+        "precio": 5.7,
+        "agotado": false,
+        "descripcion": "Intenso aroma de cereza marrasquino, notas de pimienta negra y naranja amarga."
       },
       {
         "id": 4,
-        "nombre": "Chipirón",
-        "categoria": "Croquetas",
-        "precio": 2,
-        "agotado": false
+        "nombre": "Lustau · Jerez",
+        "categoria": "Vermuts",
+        "precio": 5.7,
+        "agotado": false,
+        "descripcion": "Notas cítricas y herbáceas sobre un fondo de madera ahumada."
       },
       {
         "id": 5,
-        "nombre": "Queso Oyarzabal",
-        "categoria": "Croquetas",
-        "precio": 2,
-        "agotado": false
+        "nombre": "Alvear · Montilla-Moriles",
+        "categoria": "Vermuts",
+        "precio": 5.8,
+        "agotado": false,
+        "descripcion": "Profundo aroma especiado donde afloran sutiles notas de clavo y canela."
       },
       {
         "id": 6,
+        "nombre": "Ataman · Sanlúcar de Barrameda",
+        "categoria": "Vermuts",
+        "precio": 5.7,
+        "agotado": false,
+        "descripcion": "Aromas a ajenjo, cassia, naranja amarga, romero y bayas de saúco."
+      },
+      {
+        "id": 7,
+        "nombre": "Nordesía · Galicia",
+        "categoria": "Vermuts",
+        "precio": 5.1,
+        "agotado": false,
+        "descripcion": "Aromas a frutas maduras con notas dulces a vainilla y pastelería junto a recuerdos balsámicos y especiados."
+      },
+      {
+        "id": 8,
+        "nombre": "Dos Deus · Tarragona",
+        "categoria": "Vermuts",
+        "precio": 5.3,
+        "agotado": false,
+        "descripcion": "Mezcla de aromas de hierbas silvestres secas y de sotobosque, sutil boutique mineral."
+      },
+      {
+        "id": 9,
+        "nombre": "Yzaguirre Reserva · Reus",
+        "categoria": "Vermuts",
+        "precio": 5.4,
+        "agotado": false,
+        "descripcion": "Notas a madera, hierbas y especias con recuerdos a fruta roja madura."
+      },
+      {
+        "id": 10,
+        "nombre": "Martínez Lacuesta Reserva · La Rioja",
+        "categoria": "Vermuts",
+        "precio": 5.7,
+        "agotado": false,
+        "descripcion": "Aromas florales de manzanilla y menta sobre un fondo avainillado."
+      },
+      {
+        "id": 11,
+        "nombre": "Quintinye · Francia",
+        "categoria": "Vermuts",
+        "precio": 7.5,
+        "agotado": false,
+        "descripcion": "Notas de caramelo, especias amaderadas y hierbas aromáticas, donde el ajenjo y las raíces amargas son las protagonistas."
+      },
+      {
+        "id": 12,
+        "nombre": "Antica Formula · Italia",
+        "categoria": "Vermuts",
+        "precio": 9.9,
+        "agotado": false,
+        "descripcion": "Notas de vainilla con especias, cítricos y frutas deshidratadas."
+      },
+      {
+        "id": 13,
+        "nombre": "Jamón",
+        "categoria": "Croquetas",
+        "precio": 1.1,
+        "agotado": false
+      },
+      {
+        "id": 14,
+        "nombre": "Boletus",
+        "categoria": "Croquetas",
+        "precio": 1.1,
+        "agotado": false
+      },
+      {
+        "id": 15,
+        "nombre": "Chipirón",
+        "categoria": "Croquetas",
+        "precio": 1.1,
+        "agotado": false
+      },
+      {
+        "id": 16,
+        "nombre": "Queso Idiazábal",
+        "categoria": "Croquetas",
+        "precio": 1.1,
+        "agotado": false
+      },
+      {
+        "id": 17,
+        "nombre": "Chuletón",
+        "categoria": "Croquetas",
+        "precio": 1.1,
+        "agotado": false
+      },
+      {
+        "id": 18,
         "nombre": "Anchoa",
         "categoria": "Gildas",
         "precio": 3.5,
         "agotado": false
       },
       {
-        "id": 7,
+        "id": 19,
         "nombre": "Boquerón",
         "categoria": "Gildas",
         "precio": 3.5,
         "agotado": false
       },
       {
-        "id": 8,
+        "id": 20,
         "nombre": "Arenque marinado",
         "categoria": "Gildas",
         "precio": 3.6,
         "agotado": false
       },
       {
-        "id": 9,
+        "id": 21,
         "nombre": "Huevo de codorniz",
         "categoria": "Gildas",
         "precio": 3.6,
         "agotado": false
       },
       {
-        "id": 10,
+        "id": 22,
         "nombre": "Atún rojo",
         "categoria": "Gildas",
         "precio": 3.6,
         "agotado": false
       },
       {
-        "id": 11,
+        "id": 23,
         "nombre": "Pulpo",
         "categoria": "Gildas",
         "precio": 3.6,
         "agotado": false
       },
       {
-        "id": 12,
+        "id": 24,
+        "nombre": "Ensaladilla rusa",
+        "categoria": "Tapas",
+        "precio": 8.9,
+        "agotado": false
+      },
+      {
+        "id": 25,
+        "nombre": "Queso manchego",
+        "categoria": "Tapas",
+        "precio": 9.7,
+        "agotado": false
+      },
+      {
+        "id": 26,
+        "nombre": "Tabla de embutido",
+        "categoria": "Tapas",
+        "precio": 10.5,
+        "agotado": false
+      },
+      {
+        "id": 27,
+        "nombre": "Jamón de bellota (50 g)",
+        "categoria": "Tapas",
+        "precio": 14.5,
+        "agotado": false
+      },
+      {
+        "id": 28,
+        "nombre": "Anchoas de Santoña",
+        "categoria": "Tapas",
+        "precio": 14.5,
+        "agotado": false
+      },
+      {
+        "id": 29,
+        "nombre": "Boquerones en vinagre",
+        "categoria": "Tapas",
+        "precio": 9.5,
+        "agotado": false
+      },
+      {
+        "id": 30,
+        "nombre": "Cecina de León (50 g)",
+        "categoria": "Tapas",
+        "precio": 9.5,
+        "agotado": false
+      },
+      {
+        "id": 31,
         "nombre": "Tomate con ventresca",
-        "categoria": "Platos",
-        "precio": 12,
+        "categoria": "Tapas",
+        "precio": 10.5,
         "agotado": false
       },
       {
-        "id": 13,
-        "nombre": "Ración de boquerones",
-        "categoria": "Platos",
+        "id": 32,
+        "nombre": "Vino blanco",
+        "categoria": "Vinos",
+        "precio": 4,
+        "agotado": false,
+        "descripcion": "Verdejo o albariño."
+      },
+      {
+        "id": 33,
+        "nombre": "Vino tinto",
+        "categoria": "Vinos",
+        "precio": 4,
+        "agotado": false,
+        "descripcion": "Rioja, Ribera o Madrid."
+      },
+      {
+        "id": 34,
+        "nombre": "St-Germain Spritz",
+        "categoria": "Cócteles de aperitivo",
+        "precio": 7,
+        "agotado": false,
+        "descripcion": "Licor de flor de saúco, cava y soda."
+      },
+      {
+        "id": 35,
+        "nombre": "Martini Bianco Spritz",
+        "categoria": "Cócteles de aperitivo",
+        "precio": 7,
+        "agotado": false,
+        "descripcion": "Martini Bianco, cava y soda."
+      },
+      {
+        "id": 36,
+        "nombre": "Negroni",
+        "categoria": "Cócteles de aperitivo",
+        "precio": 7,
+        "agotado": false,
+        "descripcion": "Martini Rosso, Bombay Sapphire y Martini Bitter."
+      },
+      {
+        "id": 37,
+        "nombre": "Americano",
+        "categoria": "Cócteles de aperitivo",
+        "precio": 7,
+        "agotado": false,
+        "descripcion": "Martini Rosso, Martini Bitter y soda."
+      },
+      {
+        "id": 38,
+        "nombre": "Aperol Spritz",
+        "categoria": "Cócteles de aperitivo",
+        "precio": 7,
+        "agotado": false,
+        "descripcion": "Aperol, cava y soda."
+      },
+      {
+        "id": 39,
+        "nombre": "Paloma Patrón",
+        "categoria": "Cócteles clásicos",
         "precio": 10,
+        "agotado": false,
+        "descripcion": "Tequila Patrón Reposado, soda de pomelo y pomelo."
+      },
+      {
+        "id": 40,
+        "nombre": "Mojito Bacardí",
+        "categoria": "Cócteles clásicos",
+        "precio": 8,
+        "agotado": false,
+        "descripcion": "Ron Bacardí, azúcar, lima y soda."
+      },
+      {
+        "id": 41,
+        "nombre": "Daiquiri",
+        "categoria": "Cócteles clásicos",
+        "precio": 8,
+        "agotado": false,
+        "descripcion": "Ron Bacardí, lima y azúcar."
+      },
+      {
+        "id": 42,
+        "nombre": "Espresso Martini",
+        "categoria": "Cócteles clásicos",
+        "precio": 8,
+        "agotado": false,
+        "descripcion": "Vodka, licor de café, espresso y azúcar."
+      },
+      {
+        "id": 43,
+        "nombre": "Piña colada",
+        "categoria": "Cócteles clásicos",
+        "precio": 8,
+        "agotado": false,
+        "descripcion": "Ron Bacardí, zumo de piña, crema de coco y lima."
+      },
+      {
+        "id": 44,
+        "nombre": "Margarita Patrón",
+        "categoria": "Cócteles clásicos",
+        "precio": 8,
+        "agotado": false,
+        "descripcion": "Tequila Patrón Silver, triple sec y lima."
+      },
+      {
+        "id": 45,
+        "nombre": "Cerveza",
+        "categoria": "Bebidas",
+        "precio": 3.1,
         "agotado": false
       },
       {
-        "id": 14,
-        "nombre": "Tabla de quesos",
-        "categoria": "Platos",
-        "precio": 16,
+        "id": 46,
+        "nombre": "Refrescos",
+        "categoria": "Bebidas",
+        "precio": 3,
         "agotado": false
       },
       {
-        "id": 15,
-        "nombre": "Tabla de embutidos",
-        "categoria": "Platos",
-        "precio": 15,
+        "id": 47,
+        "nombre": "Zumos",
+        "categoria": "Bebidas",
+        "precio": 3,
         "agotado": false
       },
       {
-        "id": 16,
-        "nombre": "Paleta de jamón",
-        "categoria": "Platos",
-        "precio": 20,
+        "id": 48,
+        "nombre": "Tinto de verano",
+        "categoria": "Bebidas",
+        "precio": 4,
+        "agotado": false
+      },
+      {
+        "id": 49,
+        "nombre": "Sangría",
+        "categoria": "Bebidas",
+        "precio": 4.5,
+        "agotado": false
+      },
+      {
+        "id": 50,
+        "nombre": "Bitter",
+        "categoria": "Bebidas",
+        "precio": 3,
         "agotado": false
       }
     ]
