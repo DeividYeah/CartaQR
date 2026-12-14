@@ -14,10 +14,14 @@ export default function CalculadoraCroquetas({ croquetas }) {
   const total = precioCroquetas(croqueta.precio, unidades);
 
   return (
-    <div className="mt-4 rounded-lg bg-crema p-4 text-sm">
-      <p className="font-semibold mb-2">¿Cuántas quieres?</p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        <select value={id} onChange={(e) => setId(Number(e.target.value))} className="border rounded-lg px-2 py-1 bg-white">
+    <div className="mt-3 rounded-xl border-2 border-dashed border-black/15 p-4 text-sm">
+      <p className="font-semibold mb-2">¿Otra cantidad? Calcúlala aquí</p>
+      <div className="flex gap-2 mb-2">
+        <select
+          value={id}
+          onChange={(e) => setId(Number(e.target.value))}
+          className="flex-1 border rounded-lg px-3 h-11 bg-white"
+        >
           {croquetas.map((c) => (
             <option key={c.id} value={c.id}>
               {c.nombre}
@@ -26,22 +30,28 @@ export default function CalculadoraCroquetas({ croquetas }) {
         </select>
         <button
           onClick={() => setUnidades(Math.max(MINIMO_CROQUETAS, unidades - 1))}
-          className="border rounded-lg w-8 bg-white"
+          className="border rounded-lg w-11 h-11 bg-white text-lg"
           aria-label="Una menos"
         >
           −
         </button>
         <span className="w-8 text-center self-center font-semibold">{unidades}</span>
-        <button onClick={() => setUnidades(unidades + 1)} className="border rounded-lg w-8 bg-white" aria-label="Una más">
+        <button onClick={() => setUnidades(unidades + 1)} className="border rounded-lg w-11 h-11 bg-white text-lg" aria-label="Una más">
           +
         </button>
+      </div>
+      <div className="grid grid-cols-3 gap-2 mb-3">
         {FORMATOS_CROQUETAS.map((f) => (
-          <button key={f.nombre} onClick={() => setUnidades(f.unidades)} className="border rounded-lg px-2 bg-white">
+          <button
+            key={f.nombre}
+            onClick={() => setUnidades(f.unidades)}
+            className={`border rounded-lg h-11 ${unidades === f.unidades ? "bg-tinta text-crema" : "bg-white"}`}
+          >
             {f.nombre}
           </button>
         ))}
       </div>
-      <p>
+      <p className="text-base">
         {nombreFormato(unidades)} de {croqueta.nombre.toLowerCase()}: <b>{euros(total)}</b>
       </p>
     </div>
