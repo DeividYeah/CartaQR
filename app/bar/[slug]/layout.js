@@ -45,11 +45,6 @@ export default async function BarLayout({ children, params }) {
             </a>
           </p>
         )}
-        {/* Lo del dueño va abajo y pequeño: al cliente no le hace falta */}
-        <p className="text-xs mt-3">
-          ¿Trabajas aquí? <Link href={`/bar/${slug}/panel`} className="underline">Panel del bar</Link> ·{" "}
-          <Link href={`/bar/${slug}/qr`} className="underline">QR para las mesas</Link>
-        </p>
       </footer>
     </div>
   );

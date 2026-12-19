@@ -22,7 +22,11 @@ export default async function Carta({ params }) {
 
       {grupos.map((grupo) => (
         <section key={grupo.categoria} id={idSeccion(grupo.categoria)}>
-          <h2 className="font-titulo text-2xl uppercase tracking-wider text-center mb-3">{grupo.categoria}</h2>
+          <h2 className="font-titulo text-2xl uppercase tracking-wider text-center mb-3">
+            {grupo.categoria}
+            {/* Las gildas se cobran por unidad: se avisa en el título */}
+            {grupo.categoria === "Gildas" && <span className="normal-case"> (Unidad)</span>}
+          </h2>
 
           {grupo.categoria === "Croquetas" && bar.croquetas ? (
             <SeccionCroquetas croquetas={disponiblesPrimero(grupo.platos)} formatos={bar.croquetas} />
