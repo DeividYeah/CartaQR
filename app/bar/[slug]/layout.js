@@ -5,7 +5,10 @@ import { agruparPorCategoria, idSeccion, nombreCorto } from "@/lib/carta";
 import MenuSecciones from "@/components/MenuSecciones";
 import BotonTema from "@/components/BotonTema";
 import BotonQR from "@/components/BotonQR";
+import SelectorIdioma from "@/components/SelectorIdioma";
 import { qrDeLaCarta } from "@/lib/qr";
+import { idiomaActual } from "@/lib/idioma-servidor";
+import { traducir } from "@/lib/idiomas";
 
 // Layout anidado: logo, menú de secciones y pie del bar, iguales en carta, QR y panel
 export default async function BarLayout({ children, params }) {
@@ -16,14 +19,18 @@ export default async function BarLayout({ children, params }) {
   if (!bar) notFound();
 
   const { svg } = await qrDeLaCarta(slug);
-  const secciones = agruparPorCategoria(bar.platos).map((g) => ({ id: idSeccion(g.categoria), nombre: nombreCorto(g.categoria) }));
+  const idioma = await idiomaActual();
+  const secciones = agruparPorCategoria(bar.platos).map((g) => ({ id: idSeccion(g.categoria), nombre: traducir(idioma, nombreCorto(g.categoria)) }));
 
   return (
     <div className="min-h-screen flex flex-col">
       <header className="relative text-center pt-6 pb-3 px-4">
+        <div className="absolute top-3 left-3">
+          <SelectorIdioma idioma={idioma} />
+        </div>
         <div className="absolute top-3 right-3 flex gap-2">
-          <BotonQR svg={svg} />
-          <BotonTema />
+          <BotonQR svg={svg} idioma={idioma} />
+          <BotonTema idioma={idioma} />
         </div>
         <Link href={`/bar/${slug}`}>
           {bar.logo ? (
@@ -32,7 +39,7 @@ export default async function BarLayout({ children, params }) {
             <h1 className="font-titulo text-4xl">{bar.nombre}</h1>
           )}
         </Link>
-        <p className="font-titulo text-base mt-1 text-suave">{bar.lema}</p>
+        <p className="font-titulo text-base mt-1 text-suave">{traducir(idioma, bar.lema)}</p>
       </header>
 
       {/* Menú pegajoso: el cliente salta a la sección que quiere sin hacer scroll */}
