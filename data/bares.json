@@ -129,13 +129,6 @@
         "agotado": false
       },
       {
-        "id": 14,
-        "nombre": "Boletus",
-        "categoria": "Croquetas",
-        "precio": 1.1,
-        "agotado": false
-      },
-      {
         "id": 15,
         "nombre": "Chipirón",
         "categoria": "Croquetas",
