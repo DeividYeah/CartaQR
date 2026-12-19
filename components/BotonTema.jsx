@@ -26,10 +26,10 @@ export default function BotonTema() {
     <button
       onClick={cambiar}
       aria-label={oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="no-imprimir inline-flex items-center gap-2 rounded-full border border-linea bg-tarjeta px-3 h-10 text-sm shadow-sm"
+      className="no-imprimir inline-flex items-center justify-center gap-2 rounded-full border border-linea bg-tarjeta w-10 sm:w-auto sm:px-3 h-10 text-sm shadow-sm"
     >
       <span aria-hidden="true">{oscuro ? "☀" : "☾"}</span>
-      {oscuro ? "Claro" : "Oscuro"}
+      <span className="hidden sm:inline">{oscuro ? "Claro" : "Oscuro"}</span>
     </button>
   );
 }

@@ -4,6 +4,8 @@ import { getBar } from "@/lib/db";
 import { agruparPorCategoria, idSeccion, nombreCorto } from "@/lib/carta";
 import MenuSecciones from "@/components/MenuSecciones";
 import BotonTema from "@/components/BotonTema";
+import BotonQR from "@/components/BotonQR";
+import { qrDeLaCarta } from "@/lib/qr";
 
 // Layout anidado: logo, menú de secciones y pie del bar, iguales en carta, QR y panel
 export default async function BarLayout({ children, params }) {
@@ -13,12 +15,14 @@ export default async function BarLayout({ children, params }) {
   // Si el bar no existe, se ve app/not-found.js
   if (!bar) notFound();
 
+  const { svg } = await qrDeLaCarta(slug);
   const secciones = agruparPorCategoria(bar.platos).map((g) => ({ id: idSeccion(g.categoria), nombre: nombreCorto(g.categoria) }));
 
   return (
     <div className="min-h-screen flex flex-col">
       <header className="relative text-center pt-6 pb-3 px-4">
-        <div className="absolute top-3 right-3">
+        <div className="absolute top-3 right-3 flex gap-2">
+          <BotonQR svg={svg} />
           <BotonTema />
         </div>
         <Link href={`/bar/${slug}`}>
